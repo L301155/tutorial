@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba Base de Datos Firebase</title>
+</head>
+<body>
+
+<h2>Registro de Clientes</h2>
+
+<input type="text" id="nombre" placeholder="Nombre"><br><br>
+<input type="text" id="correo" placeholder="Correo"><br><br>
+<input type="text" id="telefono" placeholder="Teléfono"><br><br>
+
+<button onclick="guardar()">Guardar cliente</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDEr4g2HCB1h59V_11oc6yN79QxFPP2Kqk",
+  authDomain: "prueba-e5c1e.firebaseapp.com",
+  databaseURL: "https://prueba-e5c1e-default-rtdb.firebaseio.com",
+  projectId: "prueba-e5c1e",
+  storageBucket: "prueba-e5c1e.firebasestorage.app",
+  messagingSenderId: "433948589673",
+  appId: "1:433948589673:web:a63b64b8f181ab47d3acf8",
+  measurementId: "G-1E1LYSZ5J2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function guardar(){
+
+    let nombre = document.getElementById("nombre").value;
+    let correo = document.getElementById("correo").value;
+    let telefono = document.getElementById("telefono").value;
+
+    await addDoc(collection(db, "clientes"), {
+        nombre: nombre,
+        correo: correo,
+        telefono: telefono
+    });
+
+    alert("Cliente guardado en la base de datos");
+
+}
+
+window.guardar = guardar;
+
+</script>
+
+</body>
+</html>
